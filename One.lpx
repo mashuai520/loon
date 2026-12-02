@@ -4,14 +4,17 @@
 #!tag=去广告
 
 [Rule]
+# 原有规则
 DOMAIN-KEYWORD,917api.,REJECT
 DOMAIN,sc.ffsevhuy.com,REJECT
-DOMAIN-SUFFIX,gdliren123.com,REJECT
-DOMAIN-SUFFIX,upmf83.com,REJECT
-DOMAIN-SUFFIX,7z8gt8pp.com,REJECT
-DOMAIN-SUFFIX,mfpt8g.com,REJECT
 URL-REGEX,^https?:\/\/api\.[a-z0-9-]+\.com\/v2\.5\/ad\/space,REJECT
 URL-REGEX,^https?:\/\/api\.[a-z0-9-]+\.com\/v2\.5\/my\/unread,REJECT
+
+# 新增随机子域广告域名拦截
+DOMAIN-SUFFIX,7z8gt8pp.com,REJECT
+DOMAIN-SUFFIX,mfpt8g.com,REJECT
+DOMAIN-SUFFIX,gdliren123.com,REJECT
+DOMAIN-SUFFIX,upmf83.com,REJECT
 
 [MitM]
 hostname=api.*.com
