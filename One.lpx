@@ -4,17 +4,29 @@
 #!tag=去广告
 
 [Rule]
-# 原有规则
-DOMAIN-KEYWORD,917api.,REJECT
+# 精确拦截
 DOMAIN,sc.ffsevhuy.com,REJECT
-URL-REGEX,^https?:\/\/api\.[a-z0-9-]+\.com\/v2\.5\/ad\/space,REJECT
-URL-REGEX,^https?:\/\/api\.[a-z0-9-]+\.com\/v2\.5\/my\/unread,REJECT
+DOMAIN,api.t443ej.com,REJECT
+DOMAIN,api.4upst5.com,REJECT
+DOMAIN,api.53cuk7g.com,REJECT
+DOMAIN,api.5urjzs.com,REJECT
+DOMAIN,api.975ziw.com,REJECT
+DOMAIN,api.phplhr.com,REJECT
 
-# 新增随机子域广告域名拦截
+# 917api 系列合并
+DOMAIN-KEYWORD,917api.,REJECT
+
+# 随机子域广告域名合并
+DOMAIN-SUFFIX,gdliren123.com,REJECT
 DOMAIN-SUFFIX,7z8gt8pp.com,REJECT
 DOMAIN-SUFFIX,mfpt8g.com,REJECT
-DOMAIN-SUFFIX,gdliren123.com,REJECT
-DOMAIN-SUFFIX,upmf83.com,REJECT
+DOMAIN-SUFFIX,uq5qvx4w.com,REJECT
+DOMAIN-SUFFIX,u3wwetf.com,REJECT
+DOMAIN-SUFFIX,m6qzbb4.com,REJECT
+
+# 原有 URL 规则
+URL-REGEX,^https?:\/\/api\.[a-z0-9-]+\.com\/v2\.5\/ad\/space,REJECT
+URL-REGEX,^https?:\/\/api\.[a-z0-9-]+\.com\/v2\.5\/my\/unread,REJECT
 
 [MitM]
 hostname=api.*.com
