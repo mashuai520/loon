@@ -4,6 +4,7 @@
 #!tag=去广告
 
 [Rule]
+DOMAIN-SUFFIX,7z8gt8pp.com,REJECT
 DOMAIN-KEYWORD,917api.,REJECT
 DOMAIN,sc.ffsevhuy.com,REJECT
 URL-REGEX,^https?:\/\/api\.[a-z0-9-]+\.com\/v2\.5\/ad\/space,REJECT
