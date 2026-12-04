@@ -11,9 +11,9 @@ CRON定时设置=input,"0 9 * * *",tag=CRON定时设置, desc=CRON定时设置
 
 
 [Script]
-http-request ^https:\/\/vues\.dd1x\.cn\/api\/my\/get_order_first script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/ddyx.js, requires-body=false, tag=铛铛一下抓取Token, enable={抓取开关}
+http-request ^https:\/\/vues\.dd1x\.cn\/api\/my\/get_order_first script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ddyx.js, requires-body=false, tag=铛铛一下抓取Token, enable={抓取开关}
 
-cron {CRON定时设置} script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/ddyx.js, tag=铛铛一下日常任务
+cron {CRON定时设置} script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ddyx.js, tag=铛铛一下日常任务
 
 [MITM]
 hostname = vues.dd1x.cn
