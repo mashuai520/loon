@@ -1,17 +1,17 @@
 #!name=泡泡马特
-#!desc=泡泡马特自动签到。进入小程序抓取账号，成功后可在编辑参数中填入#关闭抓包。
+#!desc=泡泡马特自动签到。进入小程序抓取账号，成功后可在编辑参数中关闭抓包。
 #!icon=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/popmart.png
 #!author=MaYIHEI
-#!arguments-desc=CRON定时设置: 定时执行的时间; 抓取开关: 填 # 禁用捕获
+#!arguments-desc=CRON定时设置: 定时执行的时间; 抓取开关: 关闭后不再捕获Cookie
 
 [Argument]
 CRON定时设置=input,"0 9 * * *",tag=CRON定时设置, desc=CRON定时设置
-抓取开关 = switch, true, true, tag = 抓取Token开关, desc = 默认开启。抓取Token成功后, 可关闭此开关
+抓取开关 = switch, true, true, tag = 抓取Cookie开关, desc = 默认开启。抓取Cookie成功后可关闭
 
 [Script]
-response if ${url} ~= /^https:\/\/popvip\.paquapp\.com\/miniapp\/v2\/(svip_lite\/user_info|wechat_message\/template_info)/i then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/ppmt/ppmt.js") with tag="泡泡玛特 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/popmart.png", requires_body=true, enable={抓取开关}
+response if ${url} ~= /^https:\/\/popvip\.paquapp\.com\/miniapp\/v2\/(svip_lite\/user_info|wechat_message\/template_info)/i then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/ppmt/ppmt.js") with tag="泡泡玛特 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/popmart.png", requires_body=true, enable=${抓取开关}
 
-cron {CRON定时设置} script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/ppmt/ppmt.js, tag=泡泡玛特签到, img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/popmart.png"
+cron ${CRON定时设置} then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/ppmt/ppmt.js") with tag="泡泡玛特签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/popmart.png"
 
 [MITM]
 hostname = popvip.paquapp.com
