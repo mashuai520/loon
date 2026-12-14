@@ -1,0 +1,17 @@
+#!name=林里
+#!desc=林里自动签到。进入小程序抓取账号，成功后可在编辑参数中关闭抓包。
+#!icon=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/linli.png
+#!author=MaYIHEI
+#!arguments-desc=CRON定时设置: 定时执行的时间; 抓取开关: 关闭后不再捕获Cookie
+
+[Argument]
+CRON定时设置=input,"0 10 * * *",tag=CRON定时设置, desc=CRON定时设置
+抓取开关 = switch, true, true, tag = 抓取Cookie开关, desc = 默认开启。抓取Cookie成功后可关闭
+
+[Script]
+request if ${url} ~= /^https:\/\/webapi\.qmai\.cn\/web\/(cmk-center\/sign\/(activityInfo|userSignStatistics|userSignRecordCalendar)|catering\/common\/common-info|mall-apiserver\/integral\/(home\/index|item\/goods(\/detail)?))/i then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/linli/linli.js") with tag="林里 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/linli.png", requires_body=true, enable=${抓取开关}
+
+cron ${CRON定时设置} then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/linli/linli.js") with tag="林里签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/linli.png"
+
+[MITM]
+hostname = webapi.qmai.cn
