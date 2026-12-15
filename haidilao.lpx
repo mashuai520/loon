@@ -1,4 +1,4 @@
-#!name=海底捞
+#!name=海底捞签到
 #!desc=海底捞自动签到。进入小程序抓取账号，成功后可在编辑参数中关闭抓包。
 #!icon=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/haidilao.png
 #!author=MaYIHEI
