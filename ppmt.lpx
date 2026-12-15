@@ -1,4 +1,4 @@
-#!name=泡泡马特
+#!name=泡泡马特签到
 #!desc=泡泡马特自动签到。进入小程序抓取账号，成功后可在编辑参数中关闭抓包。
 #!icon=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/popmart.png
 #!author=MaYIHEI
