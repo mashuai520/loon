@@ -1,22 +1,24 @@
-#!name=联通余量v4
-#!desc=https://t.me/zhetengsha_group
-#!author=ChinaUnicomDev
-#!homepage=https://github.com/ChinaTelecomOperators/ChinaUnicom
-#!openurl=https://boxjs.net/#/app/ChinaUnicom.10010v4
-#!icon=https://github.com/ChinaTelecomOperators/ChinaUnicom/releases/download/Prerelease-Alpha/icon.png
+#!name=中国联通·签到+抽奖+看视频任务
+#!desc=每日自动签到、签到任务(看视频领奖)、每日4次抽奖、积分翻倍，并显示流量/话费/积分。基于 blackmatrix7 经典脚本(由 ZeroHomers0 fork 维护)。需安装并信任 Loon 证书。
+#!author=blackmatrix7 (原作) / ZeroHomers0 (fork 维护)
+#!system=ios
+#!icon=https://cdn.jsdelivr.net/gh/ZeroHomers0/ios_rule_script@master/script/10010/10010.png
+
+# 说明：
+# 1. 脚本源已改为 jsdelivr CDN（原 blackmatrix7 仓库的 10010 目录已删除，raw 地址已失效）。
+#    三个源内容一致，任选其一替换 script-path 均可：
+#    主：https://cdn.jsdelivr.net/gh/ZeroHomers0/ios_rule_script@master/script/10010/unicom_signin.min.js
+#    备：https://raw.githubusercontent.com/ZeroHomers0/ios_rule_script/master/script/10010/unicom_signin.min.js
+# 2. Cookie 获取：安装证书后打开联通 App，搜索"天天抽奖"进入活动页，
+#    抓到 cookie 后收到"获取cookie成功"通知即可。
+# 3. 抓 cookie 的规则抓到后会自动写入持久化存储，之后可将其注释掉（不影响定时签到）。
 
 [Argument]
-cron=input, "*/5 * * * *", tag=定时参数, desc=这里需要输入符合CRON表达式的参数
+cron = input,"20 0 * * *",tag=签到时间,desc=cron表达式 分 时 日 月 周；默认每天00:20（Loon本地时间）
 
 [Script]
-# > Response
-http-response ^https?:\/\/(m\.client|loginxhm|loginxx)\.10010\.com\/mobileService\/onLine\.htm script-path=https://github.com/ChinaTelecomOperators/ChinaUnicom/releases/download/Prerelease-Alpha/10010_capture.js, requires-body=true, timeout=120, tag=10010v4-response
+cron {cron} script-path=https://cdn.jsdelivr.net/gh/ZeroHomers0/ios_rule_script@master/script/10010/unicom_signin.min.js,timeout=120,tag=联通_签到抽奖任务
+http-request ^https?:\/\/m\.client\.10010\.com\/dailylottery\/static\/(integral|doubleball)\/firstpage script-path=https://cdn.jsdelivr.net/gh/ZeroHomers0/ios_rule_script@master/script/10010/unicom_signin.min.js,requires-body=1,max-size=0,tag=联通_获取cookie
 
-# > Cron
-cron {cron} script-path=https://github.com/ChinaTelecomOperators/ChinaUnicom/releases/download/Prerelease-Alpha/10010.js, timeout=120, tag=10010v4-cron
-
-# > Request
-http-request ^https?:\/\/10010v4\.com script-path=https://github.com/ChinaTelecomOperators/ChinaUnicom/releases/download/Prerelease-Alpha/10010.js, timeout=120, tag=10010v4-request
-
-[MITM]
-hostname = 10010v4.com, m.client.10010.com, loginxhm.10010.com, loginxx.10010.com
+[Mitm]
+hostname = %APPEND% m.client.10010.com
