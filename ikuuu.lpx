@@ -9,6 +9,6 @@ account = input, "", tag=账号密码(邮箱:密码), desc=请填入 邮箱:密�
 silent = switch, false, tag=静默运行, desc=开启后将不再弹出通知
 
 [Script]
-cron {cron} script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/ikuuu.js, timeout=120, tag=ikuuu签到, argument=[{account},{silent}]
+cron {cron} script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ikuuu.js, timeout=120, tag=ikuuu签到, argument=[{account},{silent}]
 
 
