@@ -11,8 +11,8 @@
 # 中国移动签到 · Loon 插件（由 Surge 模块 cmcc.sgmodule 转换）
 # ------------------------------------------------------------
 # 远程脚本（无需改动，直接引用原作者地址）:
-#   签到/保活：https://cdn.jsdelivr.net/gh/JiuYueQingCheng/cmcc-surge-checkin@main/cmcc.js
-#   凭证抓取：https://cdn.jsdelivr.net/gh/JiuYueQingCheng/cmcc-surge-checkin@main/cmcc-capture.js
+#   签到/保活：https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/cmcc.js
+#   凭证抓取：https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/cmcc-capture.js
 #
 # 使用前必读:
 #   1. 安装本插件后，打开中国移动 App → 我的 → 签到有礼，等页面加载完，
@@ -46,9 +46,9 @@ capture = switch,true,tag=凭证抓取,desc=开启后自动抓取appTokenLogin�
 policy = input,"DIRECT",tag=出站策略,desc=默认直连，超时可改为你的代理策略组名
 
 [Script]
-cron {cronExpression} script-path=https://cdn.jsdelivr.net/gh/JiuYueQingCheng/cmcc-surge-checkin@main/cmcc.js,timeout=60,tag=中国移动签到,argument=mode=checkin&policy={policy}
-cron "0 * * * *" script-path=https://cdn.jsdelivr.net/gh/JiuYueQingCheng/cmcc-surge-checkin@main/cmcc.js,timeout=60,tag=中国移动保活,argument=mode=keepalive&keepalive={keepalive}&policy={policy}
-http-request ^https://wx\.10086\.cn/qwhdsso/appTokenLogin script-path=https://cdn.jsdelivr.net/gh/JiuYueQingCheng/cmcc-surge-checkin@main/cmcc-capture.js,tag=中国移动凭证抓取,argument=capture={capture},requires-body=true
+cron {cronExpression} script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/cmcc.js,timeout=60,tag=中国移动签到,argument=mode=checkin&policy={policy}
+cron "0 * * * *" script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/cmcc.js,timeout=60,tag=中国移动保活,argument=mode=keepalive&keepalive={keepalive}&policy={policy}
+http-request ^https://wx\.10086\.cn/qwhdsso/appTokenLogin script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/cmcc-capture.js,tag=中国移动凭证抓取,argument=capture={capture},requires-body=true
 
 [Mitm]
 hostname = wx.10086.cn
