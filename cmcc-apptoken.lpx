@@ -21,11 +21,14 @@
 #      副标题是省市编码；按上面映射照抄进 config.json 即可。
 #   5. 抓到后把「抓包开关」关掉，避免每次进签到页都重复通知。
 #
-# 脚本地址的选择（改 [Script] 里 script("...") 的引号内容）
-#   A. 本地脚本（推荐，零依赖）：把 js 放进 Loon 脚本目录，填文件名：
+# 脚本地址（[Script] 里 script("...") 的引号内容）
+#   当前用固定 commit SHA 的 jsDelivr URL：脚本托管在 mashuai520/jb 仓库，
+#   锁版本、不受 CDN 对 @main 的缓存影响。改脚本后重新取 jb 的 commit SHA
+#   替换下面 URL 里的 @f9ff1ee... 即可。
+#   想跟随 jb 的 main 自动更新，可改成：
+#        script("https://cdn.jsdelivr.net/gh/mashuai520/jb@main/cmcc_apptoken_capture.js", {...})
+#   想改回本地脚本，把 js 放进 Loon 脚本目录，填文件名：
 #        script("cmcc_apptoken_capture.js", {...})
-#   B. 远程脚本：把 js 上传到任意可访问 URL，填完整地址：
-#        script("https://你的地址/cmcc_apptoken_capture.js", {...})
 #
 # 可选回传 gist
 #   GitHubToken 留空 = 只在通知里显示，不联网外传（默认、最安全）。
@@ -41,7 +44,7 @@ GistId = input,"baa1269dae799d55e032c15430aa5885",tag=GistId,desc=可选，接�
 
 [Script]
 # 第二个参数用插件对象 {${参数名}} 传入，脚本内 $argument 即为对象。
-request if ${url} ~= /qwhdsso\/appTokenLogin/i then script("cmcc_apptoken_capture.js", {${GitHubToken}, ${GistId}}) with enable=${抓包开关}, tag="CMCC appToken抓包", timeout=20, requires_body=true
+request if ${url} ~= /qwhdsso\/appTokenLogin/i then script("https://cdn.jsdelivr.net/gh/mashuai520/jb@f9ff1eeec4b2dc63d69d4ceb3027ad9fa727c3d6/cmcc_apptoken_capture.js", {${GitHubToken}, ${GistId}}) with enable=${抓包开关}, tag="CMCC appToken抓包", timeout=20, requires_body=true
 
 [MitM]
 hostname = *.10086.cn
