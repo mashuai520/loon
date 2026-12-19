@@ -4,7 +4,7 @@
 #!author=〈ザㄩメ火华
 
 [Script]
-http-request ^https:\/\/api\.cdwjyyh\.com\/app\/integral\/ script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/fhwl.js, tag=获取AppToken
+http-request ^https:\/\/api\.cdwjyyh\.com\/app\/integral\/ script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/fhwl.js, tag=获取AppToken
 
 [MITM]
 hostname = api.cdwjyyh.com
