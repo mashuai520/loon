@@ -9,9 +9,9 @@ CRON定时设置=input,"0 9 * * *",tag=CRON定时设置, desc=CRON定时设置
 抓取开关 = switch, true, true, tag = 抓取Cookie开关, desc = 默认开启。抓取Cookie成功后可关闭
 
 [Script]
-response if ${url} ~= /^https:\/\/popvip\.paquapp\.com\/miniapp\/v2\/(svip_lite\/user_info|wechat_message\/template_info)/i then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/ppmt/ppmt.js") with tag="泡泡玛特 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/popmart.png", requires_body=true, enable=${抓取开关}
+response if ${url} ~= /^https:\/\/popvip\.paquapp\.com\/miniapp\/v2\/(svip_lite\/user_info|wechat_message\/template_info)/i then script("https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ppmt.js") with tag="泡泡玛特 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/popmart.png", requires_body=true, enable=${抓取开关}
 
-cron ${CRON定时设置} then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/ppmt/ppmt.js") with tag="泡泡玛特签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/popmart.png"
+cron ${CRON定时设置} then script("https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ppmt.js") with tag="泡泡玛特签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/popmart.png"
 
 [MITM]
 hostname = popvip.paquapp.com
