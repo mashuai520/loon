@@ -9,10 +9,10 @@ CRON−WeTalk=input,"0 10-22/4 * * *",tag=CRON−WeTalk, desc=CRON−WeTalk
 通知模式 = select, "0", "1", tag = 通知模式, desc = 0:22点汇总, 1:每次通知
 
 [Script]
-http-response ^https:\/\/api\.wetalkapp\.com\/app\/queryBalanceAndBonus script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/WeTalk1.js, requires-body=true, timeout=60, tag=Wetalk_GetCookie, enable = {token获取}
+http-response ^https:\/\/api\.wetalkapp\.com\/app\/queryBalanceAndBonus script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/WeTalk1.js, requires-body=true, timeout=60, tag=Wetalk_GetCookie, enable = {token获取}
 
 
-cron {CRON−WeTalk} script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/WeTalk1.js, timeout=60, tag=WeTalk_CheckIn, argument=[{通知模式}]
+cron {CRON−WeTalk} script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/WeTalk1.js, timeout=60, tag=WeTalk_CheckIn, argument=[{通知模式}]
 
 [MITM]
 hostname = api.wetalkapp.com
