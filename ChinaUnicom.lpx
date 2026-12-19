@@ -1,4 +1,4 @@
 [Script]
-http-request https:\/\/m(?:xx)?\.client\.10010\.com\/(?:.*\/)?smartwisdomCommon(?:New)?(?:\?.*)?$ tag=联通cookie, script-path=https://raw.githubusercontent.com/dompling/Script/master/10010/index.js
+http-request https:\/\/m(?:xx)?\.client\.10010\.com\/(?:.*\/)?smartwisdomCommon(?:New)?(?:\?.*)?$ tag=联通cookie, script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ChinaUnicom_index.js
 [MITM]
 hostname = m.client.10010.com, mxx.client.10010.com
