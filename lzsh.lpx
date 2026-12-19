@@ -6,4 +6,4 @@
 CRON定时设置=input,"*/30 8-18 * * *",tag=CRON定时设置, desc=CRON定时设置
 
 [Script]
-cron {CRON定时设置} script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/lzsh.js, timeout=60, tag=乐仔生活库存巡检
+cron {CRON定时设置} script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/lzsh.js, timeout=60, tag=乐仔生活库存巡检
