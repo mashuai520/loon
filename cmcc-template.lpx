@@ -1,5 +1,5 @@
 #!name = 中国移动会话模板抓包
-#!desc = 冷启动中国移动 App 抓取 uamonekeylogin 一键登录请求，回传到私密 gist，用于生成 CI 会话模板。抓一次即可，之后可关闭本配置。
+#!desc = 冷启动中国移动 App 抓取 autoLogin 一键登录请求（任意域名/路径变体），回传到私密 gist，用于生成 CI 会话模板。抓一次即可，之后可关闭本配置。
 #!author = Muse
 #!homepage = https://wx.10086.cn
 #!system = iOS,iPadOS,tvOS,macOS
@@ -10,12 +10,20 @@
 #   cmcc-actions 仓库需要 CMCC_SESSION_TEMPLATE 才能自动续期会话。
 #   本配置负责抓取生成模板所需的原始请求（URL + Cookie + 加密 body）。
 #
+# 【重要·2026-12-19 更新】域名不写死：
+#   中国移动一键登录实测域名是 client.app.coc.10086.cn，但不同 App 版本可能
+#   走其它 *.10086.cn 子域；路径也有 uamonekeylogin / uamrandcodelogin 两种。
+#   本配置 MitM 用 *.10086.cn 通配，脚本匹配任意含 autoLogin 的请求，
+#   抓到后弹通知会显示真实域名和路径 —— 如果通知里显示的域名不是你预期的，
+#   那正是我们要找的信息，把通知内容发回对话即可。
+#
 # 使用方法：
 #   1. 在下方"GitHub Token"参数里填入有 repo 权限的 GitHub Token
 #      （token 只保存在你手机 Loon 本地，不会写进仓库）。
 #   2. 确保 Loon 已开启 MitM 并信任证书（你抓小程序时应该已配好）。
-#   3. 把中国移动 App 彻底杀掉后冷启动一次，触发一键登录。
+#   3. 把中国移动 App 彻底杀掉（后台划掉）后冷启动一次，触发一键登录。
 #   4. 收到"CMCC抓包成功"通知即完成，回对话让我继续导出模板。
+#      若收到"CMCC回传失败(但已抓到)"，把通知里的域名+路径发我，说明抓到了。
 #   5. 抓到后可把"抓包开关"关掉，避免每次冷启动都重复回传。
 # ============================================================
 
@@ -24,7 +32,7 @@ GitHub Token = input,"",tag=GitHub Token,desc=有 repo 权限的 GitHub Token（
 抓包开关 = switch,true,tag=抓包开关,desc=抓到后关闭，避免重复回传
 
 [Script]
-http-request ^https?:\/\/client\.app\.coc\.10086\.cn\/.*autoLogin script-path=https://cdn.jsdelivr.net/gh/mashuai520/jb@main/cmcc_capture.js,tag=CMCC一键登录抓包,argument=token={GitHub Token}&gist=baa1269dae799d55e032c15430aa5885,requires-body=true,timeout=20,enable={抓包开关}
+http-request ^https?:\/\/[^\/]+\/.*autoLogin script-path=https://cdn.jsdelivr.net/gh/mashuai520/jb@main/cmcc_capture.js,tag=CMCC一键登录抓包,argument=token={GitHub Token}&gist=baa1269dae799d55e032c15430aa5885,requires-body=true,timeout=20,enable={抓包开关}
 
-[Mitm]
-hostname = client.app.coc.10086.cn
+[MitM]
+hostname = *.10086.cn
