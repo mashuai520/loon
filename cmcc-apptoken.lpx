@@ -1,45 +1,47 @@
-#!name = 中国移动 app_token 抓包
-#!desc = 抓取 wx.10086.cn/qwhdsso/appTokenLogin 的 POST 请求体（明文 JSON），回传私密 gist，用于更新 CI 的 CMCC_APP_TOKEN。抓一次即可，之后关闭开关。
-#!author = Muse
+#!name = 中国移动 appToken 抓包（app_token / 省市编码）
+#!desc = 抓取 wx.10086.cn/qwhdsso/appTokenLogin 明文请求体，通知直接展示 token/provinceCode/cityCode，照抄进 config.json；可选回传 gist。抓一次后请关闭开关。
+#!author = WorkBuddy
 #!homepage = https://wx.10086.cn
 #!system = iOS,iPadOS,tvOS,macOS
 #!type = normal
 
 # ============================================================
-# 用途：
-#   cmcc-actions 的 CMCC_APP_TOKEN 就是 appTokenLogin 请求体里的
-#   token 字段（JSESSIONID=...; UID=...; ticketID=...）。
-#   这个请求体是明文 JSON，不需要解密，直接回传即可。
+# 用途
+#   抓 appTokenLogin 的 POST 请求体（明文 JSON，无需解密），一次性拿到三个值：
+#     token        -> config.json 的 app_token
+#     provinceCode -> config.json 的 province_code
+#     cityCode     -> config.json 的 city_code
 #
-# 使用方法：
-#   1. 在下方 "GitHubToken" 参数填有 gist 权限的 GitHub Token（ghp_ 开头，仅存手机本地）。
-#   2. 确保 Loon 已开启 MitM 并信任证书（*.10086.cn 已配）。
-#   3. 把中国移动 App 从后台彻底划掉，冷启动 → 我的 → 签到领流量。
-#      进入签到页时会触发 qwhdsso/appTokenLogin。
-#   4. 收到 "CMCC appToken 抓包成功" 通知即完成。
-#      若收到 "CMCC回传失败(401)"，说明 token 没传对，检查参数值。
-#   5. 抓到后关闭 "抓包开关"，避免重复回传。
+# 使用方法
+#   1. Loon 开启 MitM 并信任证书（下面 hostname 已含 *.10086.cn）。
+#   2. 把配套脚本 cmcc_apptoken_capture.js 放到 Loon 脚本目录，
+#      并把本插件的「脚本地址」指向该文件（见下方 [Script] 说明）。
+#   3. 中国移动 App 从后台彻底划掉，冷启动 → 我的 → 签到领流量，进入签到页。
+#   4. 收到「CMCC appToken 已抓到」通知即成功，通知正文就是完整 token，
+#      副标题是省市编码；按上面映射照抄进 config.json 即可。
+#   5. 抓到后把「抓包开关」关掉，避免每次进签到页都重复通知。
 #
-# 回传位置：私密 gist baa1269dae799d55e032c15430aa5885 的 app_token.json
-# （与 autoLogin 抓包的 capture.json 分开，互不覆盖）
+# 脚本地址的选择（改 [Script] 里 script("...") 的引号内容）
+#   A. 本地脚本（推荐，零依赖）：把 js 放进 Loon 脚本目录，填文件名：
+#        script("cmcc_apptoken_capture.js", {...})
+#   B. 远程脚本：把 js 上传到任意可访问 URL，填完整地址：
+#        script("https://你的地址/cmcc_apptoken_capture.js", {...})
 #
-# 【脚本文件】配套的 cmcc_apptoken_capture.js 需先放到 mashuai520/jb 仓库
-# 根目录（或改成本地脚本）。若暂时没推到仓库，把下面 [Script] 那行换成：
-#   request if ${url} ~= /appTokenLogin/i then script-local("cmcc_apptoken_capture.js", {${GitHubToken}, ${GistId}}) with enable=${抓包开关}, tag="CMCC appToken抓包", timeout=20, requires_body=true
-# 并把 cmcc_apptoken_capture.js 放进 Loon 的脚本目录。
-#
-# 与 autoLogin 抓包的区别：
-#   autoLogin      → body 是 AES 加密串，需解密出模板（CMCC_SESSION_TEMPLATE）
-#   appTokenLogin  → body 是明文 JSON，token 字段直接就是 CMCC_APP_TOKEN
+# 可选回传 gist
+#   GitHubToken 留空 = 只在通知里显示，不联网外传（默认、最安全）。
+#   需要自动回传时，填有 gist 权限的 GitHub Token(ghp_)，
+#   脚本会 PATCH 到 GistId 对应 gist 的 app_token.json（与 autoLogin 的
+#   capture.json 分开，互不覆盖）。
 # ============================================================
 
 [Argument]
-GitHubToken = input,"",tag=GitHubToken,desc=有 gist 权限的 GitHub Token（ghp_ 开头），仅存手机本地
-GistId = input,"baa1269dae799d55e032c15430aa5885",tag=GistId,desc=接收抓包的私密 gist ID（无需修改）
-抓包开关 = switch,true,tag=抓包开关,desc=抓到后关闭，避免重复回传
+抓包开关 = switch,true,tag=抓包开关,desc=抓到后关闭，避免重复通知
+GitHubToken = input,"",tag=GitHubToken,desc=可选，有 gist 权限的 ghp_ Token；留空则只通知不外传
+GistId = input,"baa1269dae799d55e032c15430aa5885",tag=GistId,desc=可选，接收抓包的私密 gist ID
 
 [Script]
-request if ${url} ~= /appTokenLogin/i then script("https://cdn.jsdelivr.net/gh/mashuai520/jb@main/cmcc_apptoken_capture.js", {${GitHubToken}, ${GistId}}) with enable=${抓包开关}, tag="CMCC appToken抓包", timeout=20, requires_body=true
+# 第二个参数用插件对象 {${参数名}} 传入，脚本内 $argument 即为对象。
+request if ${url} ~= /qwhdsso\/appTokenLogin/i then script("cmcc_apptoken_capture.js", {${GitHubToken}, ${GistId}}) with enable=${抓包开关}, tag="CMCC appToken抓包", timeout=20, requires_body=true
 
 [MitM]
 hostname = *.10086.cn
