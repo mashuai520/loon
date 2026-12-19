@@ -7,32 +7,31 @@
 
 # ============================================================
 # 用途：
-#   cmcc-actions 仓库需要 CMCC_SESSION_TEMPLATE 才能自动续期会话。
-#   本配置负责抓取生成模板所需的原始请求（URL + Cookie + 加密 body）。
+#   cmcc-actions 需要 CMCC_SESSION_TEMPLATE 才能自动续期会话。
+#   本配置抓取生成模板所需的原始请求（URL + Cookie + 加密 body）。
 #
-# 【重要·2026-12-19 更新】域名不写死：
-#   中国移动一键登录实测域名是 client.app.coc.10086.cn，但不同 App 版本可能
-#   走其它 *.10086.cn 子域；路径也有 uamonekeylogin / uamrandcodelogin 两种。
-#   本配置 MitM 用 *.10086.cn 通配，脚本匹配任意含 autoLogin 的请求，
-#   抓到后弹通知会显示真实域名和路径 —— 如果通知里显示的域名不是你预期的，
-#   那正是我们要找的信息，把通知内容发回对话即可。
+# 【2026-12-19 v3 更新】适配 Loon 3.5.2 新版 Script 语法：
+#   - 用插件对象参数 {${GitHubToken}, ${GistId}} 传参（旧语法的
+#     argument=token={GitHub Token} 在新版里不会被替换，导致 401）。
+#   - 变量名不带空格，引用可靠。
+#   - MitM 用 *.10086.cn 通配，脚本匹配任意含 autoLogin 的请求。
 #
 # 使用方法：
-#   1. 在下方"GitHub Token"参数里填入有 repo 权限的 GitHub Token
-#      （token 只保存在你手机 Loon 本地，不会写进仓库）。
-#   2. 确保 Loon 已开启 MitM 并信任证书（你抓小程序时应该已配好）。
-#   3. 把中国移动 App 彻底杀掉（后台划掉）后冷启动一次，触发一键登录。
-#   4. 收到"CMCC抓包成功"通知即完成，回对话让我继续导出模板。
-#      若收到"CMCC回传失败(但已抓到)"，把通知里的域名+路径发我，说明抓到了。
-#   5. 抓到后可把"抓包开关"关掉，避免每次冷启动都重复回传。
+#   1. 在下方 "GitHubToken" 参数填有 repo 权限的 GitHub Token（ghp_ 开头，仅存手机本地）。
+#   2. 确保 Loon 已开启 MitM 并信任证书。
+#   3. 把中国移动 App 从后台彻底划掉，冷启动一次，触发一键登录。
+#   4. 收到 "CMCC抓包成功" 通知即完成，回对话让我继续导出模板。
+#      若收到 "CMCC回传失败(401)"，说明 token 没传对，检查参数值。
+#   5. 抓到后可关闭 "抓包开关"，避免重复回传。
 # ============================================================
 
 [Argument]
-GitHub Token = input,"",tag=GitHub Token,desc=有 repo 权限的 GitHub Token（ghp_ 开头），仅存手机本地
+GitHubToken = input,"",tag=GitHubToken,desc=有 repo 权限的 GitHub Token（ghp_ 开头），仅存手机本地
+GistId = input,"baa1269dae799d55e032c15430aa5885",tag=GistId,desc=接收抓包的私密 gist ID（无需修改）
 抓包开关 = switch,true,tag=抓包开关,desc=抓到后关闭，避免重复回传
 
 [Script]
-http-request ^https?:\/\/[^\/]+\/.*autoLogin script-path=https://cdn.jsdelivr.net/gh/mashuai520/jb@main/cmcc_capture_v2.js,tag=CMCC一键登录抓包,argument=token={GitHub Token}&gist=baa1269dae799d55e032c15430aa5885,requires-body=true,timeout=20,enable={抓包开关}
+request if ${url} ~= /autoLogin/i then script("https://cdn.jsdelivr.net/gh/mashuai520/jb@main/cmcc_capture_v3.js", {${GitHubToken}, ${GistId}}) with enable=${抓包开关}, tag="CMCC一键登录抓包", timeout=20, requires_body=true
 
 [MitM]
 hostname = *.10086.cn
