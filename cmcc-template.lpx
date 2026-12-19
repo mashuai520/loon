@@ -32,7 +32,7 @@ GitHub Token = input,"",tag=GitHub Token,desc=有 repo 权限的 GitHub Token（
 抓包开关 = switch,true,tag=抓包开关,desc=抓到后关闭，避免重复回传
 
 [Script]
-http-request ^https?:\/\/[^\/]+\/.*autoLogin script-path=https://cdn.jsdelivr.net/gh/mashuai520/jb@main/cmcc_capture.js,tag=CMCC一键登录抓包,argument=token={GitHub Token}&gist=baa1269dae799d55e032c15430aa5885,requires-body=true,timeout=20,enable={抓包开关}
+http-request ^https?:\/\/[^\/]+\/.*autoLogin script-path=https://cdn.jsdelivr.net/gh/mashuai520/jb@main/cmcc_capture_v2.js,tag=CMCC一键登录抓包,argument=token={GitHub Token}&gist=baa1269dae799d55e032c15430aa5885,requires-body=true,timeout=20,enable={抓包开关}
 
 [MitM]
 hostname = *.10086.cn
