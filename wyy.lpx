@@ -1,0 +1,14 @@
+#!name=网易云Cookie抓取(NCMM)
+#!desc=抓取网易云音乐请求头里的 MUSIC_U Cookie，用于填写 ncmm-actions 仓库的 NCMM_COOKIE Secret。开启后打开网易云App任意页面即可抓取，成功会在通知和日志显示；抓到后可关闭抓取开关。
+#!icon=
+#!author=mashuai520
+#!arguments-desc=抓取开关: 关闭后不再捕获Cookie。抓到 MUSIC_U 后可关闭以省电
+
+[Argument]
+抓取开关 = switch, true, true, tag = 抓取Cookie开关, desc = 默认开启。抓到 MUSIC_U 后可关闭
+
+[Script]
+request if ${url} ~= /^https?:\/\/([a-z0-9-]+\.)*music\.163\.com\//i then script("https://raw.githubusercontent.com/mashuai520/jb/0049dbe07b1d9186949c227a4c19c650e43096b8/wyy.js") with tag="网易云Cookie抓取", requires_body=false, timeout=10, enable=${抓取开关}
+
+[MITM]
+hostname = music.163.com, apm.music.163.com, interface.music.163.com, api.music.163.com
