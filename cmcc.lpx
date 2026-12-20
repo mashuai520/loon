@@ -3,21 +3,33 @@
 #!author = Muse
 #!homepage = https://wx.10086.cn
 #!system = iOS,iPadOS,tvOS,macOS
-#!loon_version = 3.2.1(734)
+#!loon_version = 3.5.1(983)
 #!tag = 签到,中国移动
 #!type = normal
 
 # ============================================================
-# 中国移动签到 · Loon 插件（由 Surge 模块 cmcc.sgmodule 转换）
+# 中国移动签到 · Loon 插件（新版 Script 语法，需 Loon 3.5.1(983)+）
 # ------------------------------------------------------------
-# 远程脚本（无需改动，直接引用原作者地址）:
-#   签到/保活：https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/cmcc.js
-#   凭证抓取：https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/cmcc-capture.js
+# 【2026-12-20 迁移】从旧 script-path 语法升级到新版 script("url", {...})：
+#   · 旧语法 argument=...&policy={policy} 里的 {policy} 在新版 Loon 中不会被
+#     替换，字面量 "{policy}" 被当策略组名传给 $httpClient，触发引擎级
+#     "o is not a function" 异常——签到/保活全部失效，页面卡住。
+#   · 新版用插件对象参数 {${...}} 正确传值；保活/抓包开关改用 enable=${...}
+#     直接控制规则，不再靠脚本读占位符。
+#   · 脚本 URL 锁定 commit SHA，不再跟 @main，避免 CDN 缓存拉到旧脚本。
+#
+# 内部参数说明（signMode / keepMode）:
+#   新版对象参数只能引用 [Argument] 中已声明的参数，不能写固定字面量。
+#   两条 cron 需要传不同的 mode，故各用一个内部参数承载，请勿修改其值。
+#
+# 远程脚本（锁定版本，无需改动）:
+#   签到/保活：https://raw.githubusercontent.com/mashuai520/jb/c007f8fb8922667caa5c42ef96ecb35c16497d27/cmcc.js
+#   凭证抓取：https://raw.githubusercontent.com/mashuai520/jb/c007f8fb8922667caa5c42ef96ecb35c16497d27/cmcc-capture.js
 #
 # 使用前必读:
 #   1. 安装本插件后，打开中国移动 App → 我的 → 签到有礼，等页面加载完，
 #      收到「✅ 中国移动凭证已更新」通知即表示凭证抓取成功。
-#      凭证不会写在插件参数里，由 http-request 脚本自动抓取并保存。
+#      凭证不会写在插件参数里，由 request 脚本自动抓取并保存。
 #   2. App 若做了证书 pinning 抓不到，请用 Stream / Proxyman 手动抓包，
 #      把 appTokenLogin 的请求体 JSON 粘贴到 BoxJS（键 cmcc_account）。
 #      本插件已配置 [Mitm] hostname = wx.10086.cn，请确保已安装并信任 Loon 证书。
@@ -27,28 +39,22 @@
 #      并自动领取累计/连签奖励。
 #
 # 出站策略（policy）:
-#   默认 DIRECT 直连。若直连 wx.10086.cn 超时/挂起，把「出站策略」改成你的
+#   留空 = 直连。若直连 wx.10086.cn 超时/挂起，把「出站策略」改成你的
 #   代理策略组名即可让签到与保活请求走代理。凭证抓取脚本不走此参数。
-#
-# 为什么这样转:
-#   · Surge 的 #!arguments 对应 Loon 的 [Argument]，字段逐个声明。
-#   · Surge 的 cronexp="{{{min}}} {{{hour}}} * * *" 在 Loon 里合并为一个
-#     cronExpression 参数（默认 "0 9 * * *"），避免多参数拼接被误解析。
-#   · 脚本 parseArgument() 原生支持字符串查询串 argument=mode=...&policy=...，
-#     所以沿用传统 script-path 写法，无需修改远程脚本。
-#   · http-request 脚本要读 body，已声明 requires-body=true 并配好 MitM。
 # ============================================================
 
 [Argument]
 cronExpression = input,"0 9 * * *",tag=签到时间,desc=cron表达式 分 时 日 月 周，默认每天09点
 keepalive = switch,true,tag=每小时保活,desc=开启后每小时重置app_token过期计时
 capture = switch,true,tag=凭证抓取,desc=开启后自动抓取appTokenLogin凭证并保存
-policy = input,"DIRECT",tag=出站策略,desc=默认直连，超时可改为你的代理策略组名
+policy = input,"",tag=出站策略,desc=留空=直连，超时可改为你的代理策略组名
+signMode = input,"checkin",tag=签到模式(内部),desc=内部参数请勿修改
+keepMode = input,"keepalive",tag=保活模式(内部),desc=内部参数请勿修改
 
 [Script]
-cron {cronExpression} script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/cmcc.js,timeout=60,tag=中国移动签到,argument=mode=checkin&policy={policy}
-cron "0 * * * *" script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/cmcc.js,timeout=60,tag=中国移动保活,argument=mode=keepalive&keepalive={keepalive}&policy={policy}
-http-request ^https://wx\.10086\.cn/qwhdsso/appTokenLogin script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/cmcc-capture.js,tag=中国移动凭证抓取,argument=capture={capture},requires-body=true
+cron ${cronExpression} then script("https://raw.githubusercontent.com/mashuai520/jb/c007f8fb8922667caa5c42ef96ecb35c16497d27/cmcc.js", {${signMode}, ${policy}}) with tag="中国移动签到", timeout=60
+cron "0 * * * *" then script("https://raw.githubusercontent.com/mashuai520/jb/c007f8fb8922667caa5c42ef96ecb35c16497d27/cmcc.js", {${keepMode}, ${policy}}) with enable=${keepalive}, tag="中国移动保活", timeout=60
+request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/i then script("https://raw.githubusercontent.com/mashuai520/jb/c007f8fb8922667caa5c42ef96ecb35c16497d27/cmcc-capture.js", {${capture}}) with enable=${capture}, tag="中国移动凭证抓取", requires_body=true
 
 [Mitm]
 hostname = wx.10086.cn
