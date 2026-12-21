@@ -1,13 +1,14 @@
 #!name=快音 KY_AUTH 获取
-#!desc=打开快音APP听歌/触发任务，自动从请求中抓取 KY_AUTH=device_id#refresh_token。抓到后去脚本日志复制，填入青龙/KY_AUTH环境变量。支持多账号自动去重。
+#!desc=打开快音APP听歌/触发任务，自动从请求中抓取 KY_AUTH=device_id#refresh_token。抓到后去脚本日志复制，填入青龙/KY_AUTH环境变量。支持多账号自动去重。抓取成功后可关闭开关停止抓取。
 #!icon=https://raw.githubusercontent.com/yuhuohua/tupiao/refs/heads/main/kugou.png
 #!author=〈ザㄩメ火华
 
 [Argument]
+抓取开关 = switch, true, true, tag = 抓取开关, desc = 默认开启。打开则抓取凭证，关闭则停止抓取。抓取成功后可关闭此开关
 备注=input,"",tag=账号备注, desc=可选。给本次抓取的账号加备注，会拼到 KY_AUTH 末尾，如：大号
 
 [Script]
-http-request ^https:\/\/api\.kaixinyf\.cn\/VideoMusic\/SendCoin script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ky.js, requires-body=true, timeout=60, tag=快音KY_AUTH获取, argument={备注}
+http-request ^https:\/\/api\.kaixinyf\.cn\/VideoMusic\/SendCoin script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ky.js, requires-body=true, timeout=60, tag=快音KY_AUTH获取, enable={抓取开关}, argument={备注}
 
 [MITM]
 hostname = api.kaixinyf.cn
