@@ -1,5 +1,5 @@
 #!name=WorkBuddy完整凭证获取
-#!desc=按原 WorkBuddy Token 抓取写法, 抓到 token+uid 立即弹通知; refresh 抓到后自动补进同一账号。输出 ACCESS_TOKEN#UID#备注#REFRESH_TOKEN。抓到后可关闭开关。
+#!desc=按原 WorkBuddy 抓取脚本写法, 抓到 token+uid 即在通知里弹出拼接好的完整凭证。抓到后可关闭开关。
 #!icon=
 #!author=〈ザㄩメ火华
 
@@ -8,11 +8,8 @@
 备注=input,"账号",tag=账号备注, desc=可选。给账号加备注, 拼到凭证第3段, 如: 主号
 
 [Script]
-# 请求阶段: 和原 WorkBuddy.lpx 完全一样, 抓 authorization(Bearer) + x-user-id
+# 和原 WorkBuddy.lpx 完全一样: 请求阶段抓 authorization(Bearer) + x-user-id
 request if ${url} ~= /^https?:\/\/(copilot\.tencent\.com|www\.codebuddy\.cn|www\.workbuddy\.cn)\//i then script("https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/WorkBuddyAuth.js") with tag="WorkBuddy 凭证获取", requires_body=false, enable=${抓取开关}, argument=${备注}
-
-# 响应阶段: 抓刷新接口响应体里的 refreshToken(若出现)
-response if ${url} ~= /^https?:\/\/(copilot\.tencent\.com|www\.codebuddy\.cn|www\.workbuddy\.cn)\//i then script("https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/WorkBuddyAuth.js") with tag="WorkBuddy 凭证获取(响应)", requires_body=true, enable=${抓取开关}, argument=${备注}
 
 [MITM]
 hostname = copilot.tencent.com, www.codebuddy.cn, www.workbuddy.cn
