@@ -1,0 +1,16 @@
+#!name=酷我音乐 抢提现
+#!desc=酷我音乐金币提现助手。\n[使用步骤]\n⓵ 打开捕获开关，在酷我 App 里进入提现→选金额→发短信验证码→验证通过，插件自动抓下提现链接（约5分钟有效）。\n⓶ 到点定时脚本会自动高频抢提现，抢到/余额不足/链接失效后弹窗通知。\n⓷ 官方额度刷新点：0:00、09:00、13:00、17:00、20:00（默认提前5秒开抢）。\n[配置参数]\n⓵ CRON定时设置：运行时间，默认在 5 个刷新点前几秒开抢。\n⓶ 捕获开关：抓包成功后可关闭以省资源。\n⓷ 抢提现参数：并发数,请求上限,间隔毫秒（默认 3,400,120）。
+#!icon=https://raw.githubusercontent.com/yuhuohua/tupiao/refs/heads/main/kugou.png
+#!author=〈ザㄩメ火华
+
+[Argument]
+CRON定时设置=input,"55 59 8,12,16,19,23 * * *",tag=CRON定时设置, desc=默认在刷新点前5秒开抢(对应0/9/13/17/20点)
+捕获开关 = switch, true, true, tag = 捕获开关, desc = 默认开启。抓到提现链接后可关闭
+抢提现参数=input,"3,400,120",tag=抢提现参数, desc=并发数,请求上限,间隔毫秒
+
+[Script]
+http-request ^https:\/\/integralapi\.kuwo\.cn\/api\/v1\/online\/sign\/v1\/getWithdraw(?:[?#].*)?$ script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/kw_tx_capture.js, tag=酷我提现链接捕获, enable={捕获开关}
+cron {CRON定时设置} script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/kw_tixian.js, timeout=180, tag=酷我抢提现, argument={抢提现参数}
+
+[MITM]
+hostname = integralapi.kuwo.cn
