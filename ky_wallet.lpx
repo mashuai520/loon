@@ -1,15 +1,13 @@
 #!name=快音 钱包数据推送
-#!desc=打开快音APP后静默抓取钱包接口（余额总额/可用/可提/金币）并存入快照，每天 9:30 定时推送一次钱包信息，平时不弹通知。
+#!desc=每天 9:30 主动调用快音钱包接口，获取余额总额/可用/可提/金币并推送通知。凭证 KY_AUTH 由「快音 KY_AUTH 获取」插件(ky.lpx)抓取，本插件直接复用。签名与刷新逻辑参考 ky-auto。
 #!icon=https://raw.githubusercontent.com/yuhuohua/tupiao/refs/heads/main/kugou.png
 #!author=〈ザㄩメ火华
 
 [Argument]
-推送开关 = switch, true, true, tag = 推送开关, desc = 默认开启。开启则后台静默抓取，每天 9:30 定时推送一次；关闭则完全不抓取、不推送
+推送开关 = switch, true, true, tag = 推送开关, desc = 默认开启。开启则每天 9:30 定时查询并推送钱包信息；关闭则不运行
 
 [Script]
-http-response ^https?:\/\/(?:h5|api|sa|game)\.kaixinyf\.cn\/api\/me\/wallet(?:[?#].*)?$ script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ky_wallet.js, requires-body=true, timeout=60, tag=快音钱包余额(静默), enable={推送开关}
-http-response ^https?:\/\/(?:h5|api|sa|game)\.kaixinyf\.cn\/api\/welfare\/myWelfareNew(?:[?#].*)?$ script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ky_wallet.js, requires-body=true, timeout=60, tag=快音钱包金币(静默), enable={推送开关}
-cron "0 30 9 * *" script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ky_wallet.js, argument="push", timeout=60, tag=快音钱包每日9:30推送, enable={推送开关}
+cron "0 30 9 * *" script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ky_wallet.js, timeout=60, tag=快音钱包每日9:30推送, enable={推送开关}
 
 [MITM]
-hostname = h5.kaixinyf.cn, api.kaixinyf.cn, sa.kaixinyf.cn, game.kaixinyf.cn
+hostname = h5.kaixinyf.cn, api.kaixinyf.cn
