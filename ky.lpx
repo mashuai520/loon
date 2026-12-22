@@ -1,16 +1,17 @@
 #!name=快音 KY_AUTH 抓取 + 每日钱包推送
-#!desc=打开快音APP听歌/触发任务自动抓取 KY_AUTH=device_id#refresh_token（支持多账号去重）；每天 9:30 主动调用钱包接口查询余额总额/可用/可提/金币并推送通知。签名与刷新逻辑参考 ky-auto。一个插件搞定抓取与推送。
+#!desc=打开快音APP听歌/触发任务自动抓取 KY_AUTH=device_id#refresh_token（支持多账号去重）；每天定时主动调用钱包接口查询余额总额/可用/可提/金币并推送通知。签名与刷新逻辑参考 ky-auto。
 #!icon=https://raw.githubusercontent.com/yuhuohua/tupiao/refs/heads/main/kugou.png
 #!author=〈ザㄩメ火华
+#!arguments-desc=CRON定时设置: 定时执行的时间; 抓取开关: 填 # 禁用捕获; 备注: 账号备注
 
 [Argument]
-抓取开关 = switch, true, true, tag = 抓取开关, desc = 默认开启。打开则抓取凭证，关闭则停止抓取。抓取成功后可关闭此开关
-备注=input,"",tag=账号备注, desc=可选。给本次抓取的账号加备注，会拼到 KY_AUTH 末尾，如：大号
-推送开关 = switch, true, true, tag = 推送开关, desc = 默认开启。开启则每天 9:30 定时查询并推送钱包信息；关闭则不运行
+CRON定时设置=input,"30 9 * * *",tag=CRON定时设置, desc=CRON定时设置
+抓取开关 = switch, true, true, tag = 抓取开关, desc = 默认开启。抓取凭证后，可关闭此开关
+备注=input,"",tag=账号备注, desc=可选。给本次抓取的账号加备注，如：大号
 
 [Script]
 http-request ^https:\/\/api\.kaixinyf\.cn\/VideoMusic\/SendCoin script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ky.js, requires-body=true, timeout=60, tag=快音KY_AUTH获取, enable={抓取开关}, argument={备注}
-cron "0 30 9 * *" script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ky_wallet.js, timeout=60, tag=快音钱包每日9:30推送, enable={推送开关}
+cron {CRON定时设置} script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ky_wallet.js, timeout=60, tag=快音钱包余额查询
 
 [MITM]
 hostname = api.kaixinyf.cn, h5.kaixinyf.cn
