@@ -11,7 +11,7 @@ CRON定时设置=input,"30 9 * * *",tag=CRON定时设置, desc=CRON定时设置
 
 [Script]
 http-request ^https:\/\/api\.kaixinyf\.cn\/VideoMusic\/SendCoin script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ky.js, requires-body=true, timeout=60, tag=快音KY_AUTH获取, enable={抓取开关}, argument={备注}
-cron {CRON定时设置} script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ky_wallet.js, timeout=60, tag=快音钱包余额查询
+cron {CRON定时设置} script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ky_wallet.js, timeout=180, tag=快音钱包余额查询
 
 [MITM]
 hostname = api.kaixinyf.cn, h5.kaixinyf.cn
