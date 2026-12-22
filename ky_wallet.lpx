@@ -1,0 +1,14 @@
+#!name=快音 钱包数据推送
+#!desc=打开快音APP，抓取钱包接口（余额总额/可用/可提/金币）并弹通知推送给你。数据有变化才推送，不刷屏。抓到后可在插件里关闭开关。
+#!icon=https://raw.githubusercontent.com/yuhuohua/tupiao/refs/heads/main/kugou.png
+#!author=〈ザㄩメ火华
+
+[Argument]
+推送开关 = switch, true, true, tag = 推送开关, desc = 默认开启。打开则抓取钱包数据并推送，关闭则不抓取
+
+[Script]
+http-response ^https?:\/\/(?:h5|api|sa|game)\.kaixinyf\.cn\/api\/me\/wallet(?:[?#].*)?$ script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ky_wallet.js, requires-body=true, timeout=60, tag=快音钱包余额, enable={推送开关}
+http-response ^https?:\/\/(?:h5|api|sa|game)\.kaixinyf\.cn\/api\/welfare\/myWelfareNew(?:[?#].*)?$ script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ky_wallet.js, requires-body=true, timeout=60, tag=快音钱包金币, enable={推送开关}
+
+[MITM]
+hostname = h5.kaixinyf.cn, api.kaixinyf.cn, sa.kaixinyf.cn, game.kaixinyf.cn
