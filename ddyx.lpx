@@ -1,7 +1,7 @@
 #!name=铛铛一下签到
 #!desc=铛铛一下自动签到、抽奖。满0.3元自动提现。进入小程序抓取账号，成功后可在编辑参数中填入#关闭抓包。
 #!icon=https://raw.githubusercontent.com/yuhuohua/tupiao/refs/heads/main/ddyx.png
-#!author=〈ザㄩメ火华
+#!author=mashuai520
 #!arguments-desc=CRON定时设置: 定时执行的时间; 抓取开关: 填 # 禁用捕获
 
 [Argument]

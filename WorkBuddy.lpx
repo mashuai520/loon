@@ -1,7 +1,7 @@
 #!name=WorkBuddy签到
 #!desc=WorkBuddy Buddy加油站多账号每日自动签到。进入小程序抓取账号，成功后可在编辑参数中关闭抓包。
 #!icon=
-#!author=〈ザㄩメ火华
+#!author=mashuai520
 #!arguments-desc=CRON定时设置: 定时执行的时间; 抓取开关: 关闭后不再捕获Token
 
 [Argument]

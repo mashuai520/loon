@@ -1,6 +1,6 @@
 #!name=塔斯汀每日签到
 #!desc=每日签到领积分，七天领一个小汉堡
-#!author=〈ザㄩメ火华
+#!author=mashuai520
 #!icon=https://raw.githubusercontent.com/yuhuohua/tupiao/refs/heads/main/tst.png
 #!arguments-desc=CRON定时设置: 签到脚本的 CRON 表达式
 

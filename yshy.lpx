@@ -1,7 +1,7 @@
 #!name=仰韶会员俱乐部签到
 #!desc=自动获取仰韶会员小程序 Token，并在每天自动签到和查询积分。
 #!category=每日签到
-#!author=〈ザㄩメ火华
+#!author=mashuai520
 
 [Argument]
 CRON定时设置 = input, "20 12 * * *", tag=CRON定时设置, desc=签到脚本的 CRON 表达式

@@ -1,7 +1,7 @@
 #!name=芳华未来apptoken捕获
 #!desc=芳华未来apptoken捕获，抓取后去脚本任务查看日志复制
 #!icon=https://raw.githubusercontent.com/yuhuohua/tupiao/refs/heads/main/fhwl.png
-#!author=〈ザㄩメ火华
+#!author=mashuai520
 
 [Script]
 http-request ^https:\/\/api\.cdwjyyh\.com\/app\/integral\/ script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/fhwl.js, tag=获取AppToken

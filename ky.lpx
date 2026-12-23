@@ -1,7 +1,7 @@
 #!name=快音 KY_AUTH 抓取 + 每日钱包推送
 #!desc=打开快音APP听歌/触发任务自动抓取 KY_AUTH=device_id#refresh_token（支持多账号去重）；每天定时主动调用钱包接口查询余额总额/可用/可提/金币并推送通知。签名与刷新逻辑参考 ky-auto。
 #!icon=https://raw.githubusercontent.com/yuhuohua/tupiao/refs/heads/main/kugou.png
-#!author=〈ザㄩメ火华
+#!author=mashuai520
 #!arguments-desc=CRON定时设置: 定时执行的时间; 抓取开关: 填 # 禁用捕获; 备注: 账号备注
 
 [Argument]

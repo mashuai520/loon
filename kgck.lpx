@@ -1,4 +1,5 @@
 #!name=酷狗概念版KG_CK获取
+#!author=mashuai520
 #!desc=抓取 gateway.kugou.com/yutc/youth/* 请求，生成 KG_CK=备注#userid#token#mid#dfid，用于 kg-auto
 #!icon=https://raw.githubusercontent.com/yuhuohua/tupiao/refs/heads/main/kugousj.png
 

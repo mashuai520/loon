@@ -1,3 +1,4 @@
+#!author=mashuai520
 [Argument]
 抓取开关 = switch, true, true, tag=抓取开关, desc=默认开启。开启则抓取联通cookie, 关闭则不抓取
 

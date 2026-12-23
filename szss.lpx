@@ -1,7 +1,7 @@
 #!name=三只松鼠
 #!desc=三只松鼠超级商店每日签到
 #!category=每日签到
-#!author=〈ザㄩメ火华
+#!author=mashuai520
 
 [Argument]
 CRON定时设置=input,"0 12 * * *",tag=CRON定时设置, desc=CRON定时设置

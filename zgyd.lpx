@@ -1,4 +1,5 @@
 #!name=中国移动 (多卡保活)
+#!author=mashuai520
 #!desc=支持多号码保活。先在「中国移动」App 用短信验证码登录一次自动捕获加密参数。\n\n[配置参数]\n⓵ 抓取开关: 默认开启，所有账号抓取成功后可关闭以节省资源。\n⓶ 刷新Cron: 定时保活与后台数据拉取执行周期（默认每 20 分钟）。\n⓷ 账号参数: 格式为 标签#手机号（如：主号#13800138000 或直接填 13800138000）。在数据前加上 // 可跳过此账号。不填留空即可。
 #!icon=https://raw.githubusercontent.com/yuhuohua/tupiao/refs/heads/main/zgyd.png
 

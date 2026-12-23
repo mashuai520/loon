@@ -1,7 +1,7 @@
 #!name=奈雪点单每日签到
 #!desc=奈雪点单微信小程序每日签到
 #!category=每日签到
-#!author=〈ザㄩメ火华
+#!author=mashuai520
 
 [Argument]
 CRON定时设置 = input, "30 12 * * *", tag=CRON定时设置, desc=签到脚本的 CRON 表达式(默认12点30分运行)

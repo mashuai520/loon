@@ -1,7 +1,7 @@
 #!name=中国移动多账号签到
 #!desc=自动执行中国移动每日签到与周三充值日活动
 #!category=每日签到
-#!author=yuhuohua
+#!author=mashuai520
 #!homepage=https://github.com/yuhuohua/jb
 #!arguments=CRON定时设置:"0 9 * * *"
 #!arguments-desc=CRON定时设置: 默认每天早上9点执行

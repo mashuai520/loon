@@ -1,4 +1,5 @@
 #!name=牛牛短剧余额查询
+#!author=mashuai520
 #!desc=支持多账号，自定义标签。可设提现门槛，达标弹窗。参数格式：标签&OpenID，如：张三&oBV0d7Z1Ei...\n接口由贰月红大佬提供
 #!icon=https://raw.githubusercontent.com/yuhuohua/tupiao/refs/heads/main/nndj.png
 

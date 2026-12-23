@@ -1,7 +1,7 @@
 #!name=回收猿签到
 #!desc=回收猿自动签到、抽奖、0元夺宝。进入小程序抓取账号
 #!icon=https://raw.githubusercontent.com/yuhuohua/tupiao/refs/heads/main/hsy.png
-#!author=〈ザㄩメ火华
+#!author=mashuai520
 
 [Argument]
 CRON定时设置=input,35 7,18 * * *,tag=CRON定时设置, desc=CRON定时设置
