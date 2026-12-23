@@ -1,19 +1,18 @@
 #!name=网易云Cookie抓取与收益查询(NCMM)
-#!desc=抓取网易云音乐请求头里的 MUSIC_U Cookie，用于填写 ncmm-actions 仓库的 NCMM_COOKIE Secret；并每天 09:30 定时查询今日收益，日志输出「[今日收益] 云贝 +X / Y | 成长值 A / B」，通知标题「网易云查询」。
+#!desc=抓取网易云音乐请求头里的 MUSIC_U Cookie，并每天 09:30 定时查询今日收益，日志输出「[今日收益] 云贝 +X / Y | 成长值 A / B」，通知标题「网易云查询」。
 #!icon=
 #!author=mashuai520
-#!arguments-desc=CRON定时设置: 定时执行的时间; 抓取开关: 抓到 MUSIC_U 后填 # 禁用捕获; 查询开关: 关闭定时查询; 手动Cookie: 直接粘贴 MUSIC_U=... 跳过抓包
+#!arguments-desc=CRON定时设置: 定时执行的时间; 抓取开关: 抓到 MUSIC_U 后填 # 禁用捕获; 手动Cookie: 直接粘贴 MUSIC_U=... 跳过抓包
 
 [Argument]
 CRON定时设置=input,"30 9 * * *",tag=CRON定时设置, desc=默认北京时间 09:30
 抓取开关 = switch, true, true, tag = 抓取Cookie开关, desc = 默认开启。抓到 MUSIC_U 后可关闭此开关
-查询开关 = switch, true, true, tag = 定时查询开关, desc = 默认开启。每天 09:30 定时查询今日收益
 手动Cookie=input,"",tag=手动Cookie, desc=可选。粘贴完整 Cookie 或 MUSIC_U=...；留空则用抓包自动保存的 Cookie
 
 [Script]
 http-request ^https:\/\/([a-z0-9-]+\.)*music\.163\.com\/ script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/wyy.js, requires-body=false, tag=网易云Cookie抓取, enable={抓取开关}
 
-cron {CRON定时设置} script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/wyy.js, tag=网易云查询, enable={查询开关}, argument=[{手动Cookie}]
+cron {CRON定时设置} script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/wyy.js, timeout=60, tag=网易云查询, argument=[{手动Cookie}]
 
 [MITM]
 hostname = music.163.com, apm.music.163.com, interface.music.163.com, api.music.163.com, interface3.music.163.com
