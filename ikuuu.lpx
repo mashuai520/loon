@@ -2,18 +2,19 @@
 #!desc=站点登录已接入极验 Geetest V4，原邮箱:密码第三方接口失效。改为抓包或手动填写浏览器登录后的完整 Cookie，每日定时 POST /user/checkin 签到并通知结果。
 #!icon=https://raw.githubusercontent.com/yuhuohua/tupiao/refs/heads/main/ikuuu.png
 #!author=mashuai520
-#!arguments-desc=CRON定时设置: 定时执行的时间; 抓取开关: 抓到 Cookie 后可关闭; 手动Cookie: 浏览器登录后的完整 Cookie，支持 || 分隔多账号; 面板域名: 可选，默认自动用抓包域名或 https://ikuuu.top
+#!arguments-desc=CRON定时设置: 定时执行的时间; 抓取开关: 抓到 Cookie 后可关闭; 手动Cookie: 浏览器登录后的完整 Cookie，支持 || 分隔多账号; 面板域名: 可选，默认自动用抓包域名或 https://ikuuu.top; 代理节点: 可选，直连超时时填 Loon 策略组名让签到请求走代理
 
 [Argument]
 CRON定时设置=input,"0 9 * * *",tag=CRON定时设置, desc=默认北京时间 09:00
 抓取开关 = switch, true, true, tag = 抓取Cookie开关, desc = 默认开启。抓到 Cookie 后可关闭此开关
 手动Cookie=input,"",tag=手动Cookie, desc=浏览器登录 ikuuu 后复制的完整 Cookie（含 uid= 与 key=）；多账号用 || 分隔；留空则用抓包保存的 Cookie
 面板域名=input,"",tag=面板域名, desc=可选。留空自动用抓包域名或 https://ikuuu.top（备用 https://ikuuu.pw）
+代理节点=input,"",tag=代理节点, desc=可选。若签到报 Request timeout，填 Loon 里的策略组名或节点名（如 Proxy），让签到请求走代理
 
 [Script]
 http-request ^https?:\/\/([a-z0-9-]+\.)*ikuuu\.(top|pw|ch|win|me|de|eu|org|com|cn)\/ script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ikuuu.js, requires-body=false, tag=ikuuuCookie抓取, enable={抓取开关}
 
-cron {CRON定时设置} script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ikuuu.js, timeout=60, tag=ikuuu签到, argument=[{手动Cookie},{面板域名}]
+cron {CRON定时设置} script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ikuuu.js, timeout=60, tag=ikuuu签到, argument=[{手动Cookie},{面板域名},{代理节点}]
 
 [MITM]
 hostname = ikuuu.top, ikuuu.pw, ikuuu.ch, ikuuu.win, ikuuu.me, ikuuu.de, ikuuu.eu, *.ikuuu.top, *.ikuuu.pw
