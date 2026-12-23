@@ -1,13 +1,18 @@
-#!name=酷狗概念版KG_CK获取
+#!name=酷狗概念版KG_CK获取与金币查询
 #!author=mashuai520
-#!desc=抓取 gateway.kugou.com/yutc/youth/* 请求，生成 KG_CK=备注#userid#token#mid#dfid，用于 kg-auto
+#!desc=抓取 gateway.kugou.com/yutc/youth/* 请求生成 KG_CK=备注#userid#token#mid#dfid，用于 kg-auto；并每天 09:30 定时查询金币总数与可提现金额，通知标题「酷狗概念版查询」。
 #!icon=https://raw.githubusercontent.com/yuhuohua/tupiao/refs/heads/main/kugousj.png
+#!arguments-desc=CRON定时设置: 定时执行的时间; 抓取开关: 抓到 CK 后填 # 禁用捕获; 手动CK: 直接粘贴 KG_CK 跳过抓包
 
 [Argument]
+CRON定时设置=input,"30 9 * * *",tag=CRON定时设置, desc=默认北京时间 09:30
 抓取开关 = switch, true, true, tag = 抓取开关, desc = 默认开启。开启则抓取 KG_CK，关闭则停止抓取
+手动CK=input,"",tag=手动CK, desc=可选。粘贴 备注#userid#token#mid#dfid；留空则用抓包自动保存的 CK
 
 [Script]
 http-request ^https?:\/\/gateway\.kugou\.com\/yutc\/youth\/ script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/kgck.js, tag=酷狗概念版CK, enable={抓取开关}
+
+cron {CRON定时设置} script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/kgck.js, timeout=60, tag=酷狗概念版查询, argument=[{手动CK}]
 
 [MITM]
 hostname = gateway.kugou.com
