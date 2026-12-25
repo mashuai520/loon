@@ -1,0 +1,19 @@
+#!name=美团token|uid|uuid抓取
+#!author=mashuai520
+#!desc=打开美团App触发任意请求自动抓取 token、uid、uuid，三项凑齐后通知并输出「备注|token|uid|uuid|」（可直接填进美团羊毛.py的MT_ACCOUNTS）。支持多账号按uuid/uid/token去重，字段分次捕获自动补齐；缺uid时用token查询用户信息接口补全。
+#!icon=https://raw.githubusercontent.com/yuhuohua/tupiao/refs/heads/main/meituan.png
+#!arguments-desc=抓取开关: 抓齐后可关闭; 备注: 可选，给账号加备注; 定时查看: 定时推送已保存账号
+
+[Argument]
+抓取开关 = switch, true, true, tag = 抓取开关, desc = 默认开启。抓到完整三项后可关闭此开关
+备注=input,"",tag=账号备注, desc=可选。给本次抓取的账号加备注，如：大号
+定时查看=input,"0 9 * * *",tag=定时查看, desc=每天推送已保存的账号；填 # 可关闭
+
+[Script]
+http-request ^https?:\/\/([a-z0-9-]+\.)*meituan\.com\/ script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/meituan.js, requires-body=false, timeout=30, tag=美团参数抓取(请求), enable={抓取开关}, argument={备注}
+http-response ^https?:\/\/([a-z0-9-]+\.)*meituan\.com\/ script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/meituan.js, requires-body=true, timeout=30, tag=美团参数抓取(响应), enable={抓取开关}, argument={备注}
+http-response ^https?:\/\/dpurl\.cn\/ script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/meituan.js, requires-body=false, timeout=30, tag=美团团团赚UUID抓取, enable={抓取开关}, argument={备注}
+cron {定时查看} script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/meituan.js, timeout=30, tag=美团已存账号查看
+
+[MITM]
+hostname = meituan.com, *.meituan.com, dpurl.cn
