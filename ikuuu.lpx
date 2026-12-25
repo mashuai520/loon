@@ -2,16 +2,17 @@
 #!desc=站点登录已接入极验 Geetest V4，原邮箱:密码第三方接口失效。改为抓包保存浏览器登录后的完整 Cookie，每日定时 POST /user/checkin 签到并通知结果。
 #!icon=https://raw.githubusercontent.com/yuhuohua/tupiao/refs/heads/main/ikuuu.png
 #!author=mashuai520
-#!arguments-desc=CRON定时设置: 定时执行的时间; 抓取开关: 抓到 Cookie 后可关闭
+#!arguments-desc=CRON定时设置: 定时执行的时间; 抓取开关: 抓到 Cookie 后可关闭; 代理节点: 可选，定时在后台触发报 Socket closed by remote peer 时填 Loon 策略组名（如 Proxy）
 
 [Argument]
 CRON定时设置=input,"0 9 * * *",tag=CRON定时设置, desc=默认北京时间 09:00
 抓取开关 = switch, true, true, tag = 抓取Cookie开关, desc = 默认开启。抓到 Cookie 后可关闭此开关
+代理节点=input,"",tag=代理节点, desc=可选。默认跟随 Loon 当前路由；若定时后台触发报 Socket closed by remote peer，填 Loon 策略组名或节点名（如 Proxy）强制走代理
 
 [Script]
 http-request ^https?:\/\/([a-z0-9-]+\.)*ikuuu\.(top|pw|ch|win|me|de|eu|org|com|cn)\/ script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ikuuu.js, requires-body=false, tag=ikuuuCookie抓取, enable={抓取开关}
 
-cron {CRON定时设置} script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ikuuu.js, timeout=60, tag=ikuuu签到
+cron {CRON定时设置} script-path=https://raw.githubusercontent.com/mashuai520/jb/refs/heads/main/ikuuu.js, timeout=150, tag=ikuuu签到, argument=[{代理节点}]
 
 [MITM]
 hostname = ikuuu.top, ikuuu.pw, ikuuu.ch, ikuuu.win, ikuuu.me, ikuuu.de, ikuuu.eu, *.ikuuu.top, *.ikuuu.pw
