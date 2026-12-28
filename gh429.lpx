@@ -1,0 +1,11 @@
+#!name=GitHub 429 缓解
+#!desc=将 *.githubusercontent.com 请求的 Accept-Language 复写为 en-us，用于缓解 GitHub Raw 文件下载返回 429 的问题。需开启 MITM 并信任证书。
+#!author=mashuai520
+#!category=工具
+
+[Rewrite]
+# 解决github速率限制返回429问题
+^https://.*\.githubusercontent\.com\/ header-replace Accept-Language en-us
+
+[MITM]
+hostname = *.githubusercontent.com
